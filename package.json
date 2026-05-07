@@ -1,0 +1,7 @@
+{
+  "name": "tax-code-expander",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tax Code Combination Expander</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero">
+        <p class="eyebrow">Tax Tooling</p>
+        <h1>Tax Code Combination Expander</h1>
+        <p class="intro">
+          Paste tab-separated data from Excel or Google Sheets, expand compact
+          multi-value tax rules into normalized combinations, then copy or
+          export the result.
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Input Data</h2>
+          <p>Paste tabular data with headers in the first row.</p>
+        </div>
+        <label class="sr-only" for="inputData">Input data</label>
+        <textarea
+          id="inputData"
+          placeholder="Paste tab-separated tax-code data here..."
+          spellcheck="false"
+        ></textarea>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Actions</h2>
+          <p>Transform, clear, copy, or download the normalized output.</p>
+        </div>
+        <div class="actions">
+          <button id="transformButton" class="primary">Transform Data</button>
+          <button id="clearButton">Clear</button>
+          <button id="copyButton" disabled>Copy Output</button>
+          <button id="downloadButton" disabled>Download CSV</button>
+        </div>
+        <p id="statusMessage" class="status-message" aria-live="polite"></p>
+        <p id="errorMessage" class="error-message" aria-live="assertive"></p>
+      </section>
+
+      <section class="panel summary-panel">
+        <div class="section-heading">
+          <h2>Summary</h2>
+          <p>Quick counts for the latest transformation run.</p>
+        </div>
+        <div class="summary-grid">
+          <article>
+            <span class="summary-label">Input rows processed</span>
+            <strong id="inputCount">0</strong>
+          </article>
+          <article>
+            <span class="summary-label">Output rows generated</span>
+            <strong id="outputCount">0</strong>
+          </article>
+          <article>
+            <span class="summary-label">Rows skipped</span>
+            <strong id="skippedCount">0</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <h2>Output Table</h2>
+          <p>The transformed rows are shown below and exported in the same order.</p>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead id="outputHead"></thead>
+            <tbody id="outputBody">
+              <tr>
+                <td class="empty-state" colspan="8">
+                  No transformed data yet.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./transform-core.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
